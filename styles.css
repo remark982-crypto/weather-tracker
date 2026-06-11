@@ -1,0 +1,249 @@
+/* ================================
+   Global variables (Dark Theme)
+================================ */
+:root {
+    --bg-main: #0b0e14;
+    --bg-card: #111827;
+    --bg-soft: #1f2937;
+    --bg-hover: #273449;
+
+    --text-main: #e5e7eb;
+    --text-muted: #9ca3af;
+
+    --accent: #3b82f6;
+    --accent-soft: #60a5fa;
+
+    --border: #2f3a4d;
+    --danger: #ef4444;
+}
+
+/* ================================
+   Reset & base
+================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", system-ui, sans-serif;
+}
+
+body {
+    background: radial-gradient(circle at top, #0f172a, var(--bg-main));
+    color: var(--text-main);
+    min-height: 100vh;
+    padding: 24px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ================================
+   Header
+================================ */
+.app-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.app-header h1 {
+    font-size: 2.4rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    color: var(--accent-soft);
+}
+
+.search-box {
+    display: flex;
+    gap: 12px;
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+#city-input {
+    flex: 1;
+    padding: 14px 20px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-soft);
+    color: var(--text-main);
+}
+
+#city-input:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.search-box button {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    background: var(--bg-soft);
+    color: var(--accent);
+    transition: 0.2s ease;
+}
+
+.search-box button:hover {
+    background: var(--accent);
+    color: white;
+}
+
+/* ================================
+   Cards
+================================ */
+.card {
+    background: var(--bg-card);
+    border-radius: 18px;
+    padding: 28px;
+    margin-bottom: 28px;
+    border: 1px solid var(--border);
+}
+
+/* ================================
+   Current weather
+================================ */
+#city-name {
+    font-size: 2rem;
+    font-weight: 600;
+}
+
+#current-date {
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+.weather-main {
+    display: flex;
+    justify-content: space-between;
+    margin: 30px 0;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+#temp-value {
+    font-size: 4rem;
+    font-weight: 700;
+}
+
+.temp-unit {
+    font-size: 2rem;
+    color: var(--text-muted);
+}
+
+.toggle-temp {
+    margin-top: 12px;
+    display: flex;
+    gap: 6px;
+}
+
+.unit-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    padding: 6px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.unit-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+/* ================================
+   Details
+================================ */
+.weather-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
+}
+
+.detail {
+    background: var(--bg-soft);
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    gap: 16px;
+}
+
+.detail i {
+    font-size: 1.8rem;
+    color: var(--accent);
+}
+
+/* ================================
+   Forecast
+================================ */
+.forecast-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+}
+
+.forecast-day {
+    background: var(--bg-soft);
+    border-radius: 14px;
+    padding: 16px;
+    text-align: center;
+    transition: 0.2s;
+}
+
+.forecast-day:hover {
+    background: var(--bg-hover);
+}
+
+#history-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 14px;
+}
+
+.history-item {
+    background: var(--bg-soft);
+    border-radius: 14px;
+    padding: 16px;
+    text-align: center;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    font-size: 0.95rem;
+    transition: all 0.25s ease;
+}
+
+.history-item:hover {
+    background: var(--bg-hover);
+    transform: translateY(-6px);
+}
+
+.history-item:hover,
+.history-item:hover p {
+    color: #fff;
+}
+
+.history-empty {
+    color: var(--text-muted);
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+/* ================================
+   Footer
+================================ */
+.app-footer {
+    text-align: center;
+    color: var(--text-muted);
+    margin-top: 32px;
+}
+
+.app-footer a {
+    color: var(--accent-soft);
+}
